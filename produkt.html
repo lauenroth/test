@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produktdetails – Alltagsschön</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="produkt.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Alltagsschön – Startseite">alltagsschön<span>.</span></a>
+    <span class="header-note">Gut ausgewählt. Jeden Tag.</span>
+  </header>
+
+  <main class="detail-page">
+    <a class="back-link" href="index.html">← Zurück zur Kollektion</a>
+    <p id="product-error" role="status">Bitte wähle ein Produkt aus der Kollektion. Für die Produktdetails muss JavaScript aktiviert sein.</p>
+    <article class="product-detail" id="product-detail" hidden>
+      <div class="detail-image product-image" id="detail-image" aria-hidden="true"></div>
+      <div class="detail-info">
+        <p class="eyebrow"><span></span> EIN KLEINER LIEBLING</p>
+        <p class="category" id="detail-category"></p>
+        <h1 id="detail-name"></h1>
+        <p class="detail-price" id="detail-price"></p>
+        <p class="detail-description" id="detail-description"></p>
+        <div class="detail-note">
+          <span aria-hidden="true">✳</span>
+          <p>Mit Liebe ausgesucht.<br><small>Ein fiktives Produkt aus unserer Beispielkollektion.</small></p>
+        </div>
+        <a class="detail-link" href="index.html">Weitere Lieblingsstücke entdecken <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">alltagsschön<span>.</span> <span>Eine kleine Auswahl fiktiver Produkte.</span></footer>
+
+  <template id="image-mohn">
+    <svg viewBox="0 0 240 200">
+      <ellipse cx="120" cy="170" rx="60" ry="8" fill="#b9a593" opacity=".22"/>
+      <path d="M75 64h78v61c0 25-16 37-39 37s-39-12-39-37z" fill="#eae1d3" stroke="#ad9887" stroke-width="2"/>
+      <path d="M153 78h12c27 0 25 43-12 43" fill="none" stroke="#ad9887" stroke-width="9"/>
+      <path d="M75 64h78v61c0 25-16 37-39 37s-39-12-39-37z" fill="#eae1d3" stroke="#ad9887" stroke-width="2"/>
+      <ellipse cx="114" cy="64" rx="39" ry="9" fill="#f7f0e7" stroke="#ad9887" stroke-width="2"/>
+      <ellipse cx="114" cy="65" rx="29" ry="5" fill="#be9d7e"/>
+    </svg>
+  </template>
+  <template id="image-oskar">
+    <svg viewBox="0 0 240 200">
+      <ellipse cx="120" cy="171" rx="56" ry="8" fill="#77867c" opacity=".2"/>
+      <path d="M111 62c-1-24-14-34-29-39 0 18 7 32 29 39zM122 59c3-26 16-39 34-43 0 20-10 36-34 43zM114 72C91 55 78 55 65 61c11 15 26 21 49 17zM121 73c19-20 36-24 52-20-9 19-25 28-52 27z" fill="#7b9980"/>
+      <path d="M119 107V48" fill="none" stroke="#607e67" stroke-width="3"/>
+      <path d="M80 91h80l-9 58c-2 12-10 18-21 18h-20c-11 0-19-6-21-18z" fill="#d2a48e" stroke="#b98470" stroke-width="2"/>
+      <path d="M76 88h88v14H76z" fill="#deb4a0"/>
+    </svg>
+  </template>
+  <template id="image-abendrot">
+    <svg viewBox="0 0 240 200">
+      <ellipse cx="120" cy="171" rx="55" ry="7" fill="#a88c89" opacity=".2"/>
+      <path d="M85 65h70l-7 91c-.5 7-6 12-13 12h-30c-7 0-12.5-5-13-12z" fill="#e5c4ac" stroke="#bb9985" stroke-width="2"/>
+      <ellipse cx="120" cy="65" rx="35" ry="8" fill="#f1d8c6" stroke="#bb9985" stroke-width="2"/>
+      <path d="M120 59V46" stroke="#6c5043" stroke-width="2" stroke-linecap="round"/>
+      <path d="M120 47c-8-7-3-15 0-19 4 5 8 12 0 19z" fill="#db9958"/>
+      <path d="M105 115h30M108 122h24" stroke="#bd9681" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </template>
+  <template id="image-gedankenzeit">
+    <svg viewBox="0 0 240 200">
+      <ellipse cx="121" cy="172" rx="60" ry="7" fill="#928a9e" opacity=".2"/>
+      <path d="M75 40h84v118a8 8 0 0 1-8 8H75a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8z" fill="#a19bb6" stroke="#817a99" stroke-width="2"/>
+      <path d="M78 40v126M87 49v108" stroke="#c6c0d0" stroke-width="2"/>
+      <path d="M102 91h36M108 99h24" stroke="#e5dfea" stroke-width="2" stroke-linecap="round"/>
+      <path d="M148 40v37l-7-5-7 5V40" fill="#ddd3c4"/>
+    </svg>
+  </template>
+  <template id="image-wolke">
+    <svg viewBox="0 0 240 200">
+      <ellipse cx="120" cy="172" rx="49" ry="7" fill="#829aa0" opacity=".2"/>
+      <path d="M105 35h30v18l12 16v87c0 7-5 12-12 12h-30c-7 0-12-5-12-12V69l12-16z" fill="#e6c6a9" stroke="#bb9d86" stroke-width="2"/>
+      <rect x="103" y="27" width="34" height="13" rx="3" fill="#9e897c"/>
+      <path d="M94 91h52v45H94z" fill="#f3e8da"/>
+      <path d="M108 109h24M111 116h18" stroke="#b49b87" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </template>
+  <template id="image-sonntag">
+    <svg viewBox="0 0 240 200">
+      <ellipse cx="120" cy="172" rx="60" ry="7" fill="#b99b87" opacity=".2"/>
+      <path d="M76 74h88l-8 77c-1 10-8 16-18 16h-36c-10 0-17-6-18-16z" fill="#e7d4b8" stroke="#bca88f" stroke-width="2"/>
+      <path d="M99 77V58c0-30 42-30 42 0v19" fill="none" stroke="#bca88f" stroke-width="5"/>
+      <path d="M105 112c7 7 23 7 30 0" fill="none" stroke="#c5a58b" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </template>
+</body>
+</html>
